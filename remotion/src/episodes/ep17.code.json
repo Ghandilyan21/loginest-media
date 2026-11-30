@@ -1,0 +1,40 @@
+{
+  "code1": [
+    "CupertinoSliverRefreshControl(",
+    "  onRefresh: feed.reload, // a Future",
+    "  builder: (context, mode, pulled,",
+    "      trigger, extent) {",
+    "    final t = min(pulled / trigger, 1.0);",
+    "    final spin = mode ==",
+    "        RefreshIndicatorMode.refresh;",
+    "    return Center(",
+    "      child: CircularProgressIndicator(",
+    "        value: spin ? null : t,",
+    "      ),",
+    "    );",
+    "  },",
+    ")"
+  ],
+  "trap": [
+    "CustomScrollView(",
+    "  // no physics: Android clamps at 0",
+    "  slivers: [refreshControl, list],",
+    ")"
+  ],
+  "code2": [
+    "CustomScrollView(",
+    "  // overscroll on every platform",
+    "  physics: const BouncingScrollPhysics(",
+    "    parent:",
+    "        AlwaysScrollableScrollPhysics(),",
+    "  ),",
+    "  slivers: [",
+    "    CupertinoSliverRefreshControl(",
+    "      onRefresh: feed.reload,",
+    "      builder: arcBuilder, // step 1",
+    "    ),",
+    "    SliverList.list(children: tiles),",
+    "  ],",
+    ")"
+  ]
+}
