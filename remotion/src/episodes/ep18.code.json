@@ -1,0 +1,38 @@
+{
+  "code1": [
+    "final sheet =",
+    "    DraggableScrollableController();",
+    "",
+    "DraggableScrollableSheet(",
+    "  controller: sheet,",
+    "  initialChildSize: 0.1,",
+    "  minChildSize: 0.1,",
+    "  snap: true,",
+    "  builder: (context, scroll) =>",
+    "      SingleChildScrollView(",
+    "        controller: scroll, // must!",
+    "        child: const PlayerPanel(),",
+    "      ),",
+    ")"
+  ],
+  "trap": [
+    "child: expanded",
+    "    ? const FullPlayer()",
+    "    : const MiniPlayer(), // jumps!"
+  ],
+  "code2": [
+    "ListenableBuilder(",
+    "  listenable: sheet,",
+    "  builder: (context, _) {",
+    "    final t = sheet.isAttached",
+    "        ? (sheet.size - 0.1) / 0.9",
+    "        : 0.0;",
+    "    final side = lerpDouble(56, 300, t)!;",
+    "    return SizedBox.square(",
+    "      dimension: side,",
+    "      child: const AlbumArt(),",
+    "    );",
+    "  },",
+    ")"
+  ]
+}
