@@ -13,6 +13,7 @@ import {Ep15, EP15_FRAMES, Cover15} from './episodes/Ep15';
 import {Ep16, EP16_FRAMES, Cover16} from './episodes/Ep16';
 import {Ep17, EP17_FRAMES, Cover17} from './episodes/Ep17';
 import {Ep18, EP18_FRAMES, Cover18} from './episodes/Ep18';
+import {Ep19, EP19_FRAMES, Cover19} from './episodes/Ep19';
 
 /** wait for the bundled fonts before any frame is captured */
 const FontGate: React.FC<{children: React.ReactNode}> = ({children}) => {
@@ -58,5 +59,7 @@ export const Root: React.FC = () => (
     <Composition id="ep17" component={withFonts(Ep17)} durationInFrames={EP17_FRAMES} fps={FPS} width={W} height={H} />
     <Still id="cover18" component={withFonts(Cover18)} width={W} height={H} />
     <Composition id="ep18" component={withFonts(Ep18)} durationInFrames={EP18_FRAMES} fps={FPS} width={W} height={H} />
+    <Still id="cover19" component={withFonts(Cover19)} width={W} height={H} />
+    <Composition id="ep19" component={withFonts(Ep19)} durationInFrames={EP19_FRAMES} fps={FPS} width={W} height={H} />
   </>
 );

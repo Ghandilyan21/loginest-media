@@ -1,0 +1,43 @@
+{
+  "code1": [
+    "class Dust extends CustomPainter {",
+    "  Dust(this.parts, this.t);",
+    "  final List<Particle> parts;",
+    "  final double t; // 0 -> 1",
+    "  @override",
+    "  void paint(Canvas canvas, Size size) {",
+    "    final paint = Paint()",
+    "      ..color = kFill.withOpacity(1 - t);",
+    "    for (final p in parts) {",
+    "      final pos = p.origin + p.vel * t;",
+    "      canvas.drawRect(pos & kDot, paint);",
+    "    }",
+    "  }",
+    "  bool shouldRepaint(Dust o) => o.t != t;",
+    "}"
+  ],
+  "trap": [
+    "// inside paint() = every frame",
+    "final v = Offset(",
+    "  r.nextDouble() * 80 - 40,",
+    "  -r.nextDouble() * 160,",
+    "); // a new path, 60x a second"
+  ],
+  "code2": [
+    "final r = Random(7); // once!",
+    "parts = [",
+    "  for (var x = 0.0; x < w; x += 4)",
+    "    for (var y = 0.0; y < h; y += 4)",
+    "      Particle(",
+    "        Offset(x, y),",
+    "        Offset(r.nextDouble() * 80 - 40,",
+    "            -r.nextDouble() * 160),",
+    "        delay: x / w * 0.5,",
+    "      ),",
+    "];",
+    "// paint(): the left side leaves first",
+    "final k = ((t - p.delay) * 2)",
+    "    .clamp(0.0, 1.0);",
+    "final pos = p.origin + p.vel * k;"
+  ]
+}
