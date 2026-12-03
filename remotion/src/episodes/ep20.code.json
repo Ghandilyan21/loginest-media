@@ -1,0 +1,39 @@
+{
+  "code1": [
+    "const kTick = Duration(milliseconds: 30);",
+    "int _shown = 0; // chars on screen",
+    "",
+    "_timer = Timer.periodic(kTick, (t) {",
+    "  if (_shown < answer.length) {",
+    "    setState(() => _shown++);",
+    "  } else {",
+    "    t.cancel();",
+    "  }",
+    "});",
+    "",
+    "// build():",
+    "Text(answer.substring(0, _shown)),"
+  ],
+  "trap": [
+    "// in _ChatPageState, every 30 ms:",
+    "setState(() => _shown++);",
+    "// rebuilds the WHOLE chat page"
+  ],
+  "code2": [
+    "final _shown = ValueNotifier<int>(0);",
+    "_timer = Timer.periodic(kTick, (t) {",
+    "  if (_shown.value < answer.length) {",
+    "    _shown.value++; // no setState!",
+    "  } else {",
+    "    t.cancel();",
+    "  }",
+    "});",
+    "",
+    "// build(): only this Text rebuilds",
+    "ValueListenableBuilder<int>(",
+    "  valueListenable: _shown,",
+    "  builder: (context, n, child) =>",
+    "      Text(answer.substring(0, n)),",
+    "),"
+  ]
+}

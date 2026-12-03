@@ -31,3 +31,13 @@
     Trap: onPageChanged only fires at the end, so the dots jump; read controller.page for smooth motion.
 18. **Sliding tab pill** (Google-style tabs): TabBar indicator: BoxDecoration(borderRadius) with indicatorSize: TabBarIndicatorSize.tab.
     Tip: dividerColor: Colors.transparent removes the M3 underline.
+19. **Swipe to delete with undo** (Gmail inbox): Dismissible with background + SnackBar(action: SnackBarAction('Undo')).
+    Trap: not removing the item in onDismissed throws "A dismissed Dismissible widget is still part of the tree"; keys must be unique (ValueKey(item.id)), not the index.
+20. **Read receipt ticks** (messenger double tick turning blue): TweenAnimationBuilder<Color?> with ColorTween between grey and blue.
+    Trap: TweenAnimationBuilder only animates when `tween.end` changes, so a const tween never animates.
+21. **iOS-style long-press preview with blur**: CupertinoContextMenu(actions: [...], child: ...) gives the blurred lift for free.
+    Tip: BackdropFilter(ImageFilter.blur) needs a ClipRect, or it blurs the whole screen.
+22. **Like button burst** (social apps): ScaleTransition with Curves.elasticOut + a CustomPainter ring that grows and fades.
+    Tip: drive both from one AnimationController with Interval curves instead of two controllers.
+23. **Expanding search bar** (app bars): AnimatedContainer width + autofocus TextField after the animation (onEnd).
+    Trap: focusing before the animation ends makes the keyboard jump the layout mid-animation.
